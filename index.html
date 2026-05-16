@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>对弈密室 · 10 关掌握博弈思维</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"PingFang SC"', '"Microsoft YaHei"', '"Noto Sans SC"', 'Inter', 'system-ui', 'sans-serif'],
+            serif: ['"Source Han Serif SC"', '"Noto Serif SC"', '"Songti SC"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', '"SF Mono"', 'Consolas', 'monospace']
+          },
+          colors: {
+            night: {
+              50:  '#e8eaf0',
+              100: '#b9bdc9',
+              200: '#7d8398',
+              300: '#4a5066',
+              400: '#2c3147',
+              500: '#1a1e30',
+              600: '#13162a',
+              700: '#0d0f1f',
+              800: '#080a17',
+              900: '#04050c'
+            },
+            gold: {
+              300: '#fde68a',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309'
+            },
+            jade: {
+              400: '#34d399',
+              500: '#10b981'
+            },
+            blood: {
+              400: '#f87171',
+              500: '#ef4444'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body class="bg-night-800 text-night-50 font-sans antialiased min-h-screen overflow-x-hidden">
+
+  <!-- Animated background orbs + grain -->
+  <div class="bg-fx pointer-events-none fixed inset-0 -z-10">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <header class="border-b border-white/5 bg-night-800/60 backdrop-blur-xl sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#/" class="flex items-center gap-3 group">
+        <div class="logo-mark">弈</div>
+        <div>
+          <div class="font-serif text-lg leading-tight tracking-wide">对弈密室</div>
+          <div class="text-[10px] text-night-100/60 tracking-[0.25em] uppercase mt-0.5">art of strategy · 10 levels</div>
+        </div>
+      </a>
+      <nav class="flex items-center gap-1 text-sm">
+        <a href="#/" class="nav-link">关卡</a>
+        <a href="#/cards" class="nav-link">思维卡</a>
+        <a href="#/log" class="nav-link">复盘</a>
+        <a href="#/about" class="nav-link">说明</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="max-w-6xl mx-auto px-6 py-10 md:py-16 relative"></main>
+
+  <footer class="max-w-6xl mx-auto px-6 py-10 text-[11px] text-night-100/40 tracking-wide">
+    案例改编自《妙趣横生博弈论》（迪克西特 / 奈尔伯夫）· 仅供个人学习与思维训练
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
